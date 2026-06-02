@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rutinas - Gym Management</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/layout :: sidebar}"></div>
+    <main class="main">
+        <div class="page-header">
+            <div>
+                <div class="eyebrow">Entrenamiento</div>
+                <h1>Rutinas</h1>
+                <p class="subtitle">Rutinas asignadas a miembros y entrenadores.</p>
+            </div>
+            <div class="actions-row">
+                <a class="btn" th:href="@{/routines/new}">+ Nueva rutina</a>
+            </div>
+        </div>
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+        <section class="card"><div class="table-wrap"><table>
+            <thead><tr><th>ID</th><th>Rutina</th><th>Miembro</th><th>Entrenador</th><th>Objetivo</th><th>Nivel</th><th>Vigencia</th><th>Estado</th><th>Acciones</th></tr></thead>
+            <tbody><tr th:each="routine : ${routines}">
+                <td th:text="${routine.id}"></td><td><strong th:text="${routine.nombre}"></strong></td><td th:text="${routine.member.nombre + ' ' + routine.member.apellido}"></td><td th:text="${routine.trainer != null ? routine.trainer.nombre + ' ' + routine.trainer.apellido : 'Sin entrenador'}"></td><td th:text="${routine.objetivo}"></td><td><span class="badge" th:text="${routine.nivel}"></span></td><td th:text="${routine.fechaInicio + ' / ' + routine.fechaFin}"></td><td><span class="badge" th:classappend="${routine.estado == 'Activa'} ? ' badge-success' : ' badge-muted'" th:text="${routine.estado}"></span></td>
+                <td class="actions-row"><a class="btn btn-sm" th:href="@{/routines/edit/{id}(id=${routine.id})}">Editar</a><a class="btn btn-sm btn-danger" th:href="@{/routines/delete/{id}(id=${routine.id})}" onclick="return confirm('¿Eliminar esta rutina?')">Eliminar</a></td>
+            </tr><tr th:if="${#lists.isEmpty(routines)}"><td colspan="9">No hay rutinas registradas.</td></tr></tbody>
+        </table></div></section>
+    </main>
+</div>
+</body>
+</html>

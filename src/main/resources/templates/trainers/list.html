@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrenadores - Gym Management</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/layout :: sidebar}"></div>
+    <main class="main">
+        <div class="page-header">
+            <div>
+                <div class="eyebrow">Sistema</div>
+                <h1>Entrenadores</h1>
+                <p class="subtitle">Administración del personal deportivo del gimnasio.</p>
+            </div>
+            <div class="actions-row">
+                <a class="btn" th:href="@{/trainers/new}">+ Nuevo entrenador</a>
+            </div>
+        </div>
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+        <section class="card"><div class="table-wrap"><table>
+            <thead><tr><th>ID</th><th>Nombre</th><th>Especialidad</th><th>Email</th><th>Teléfono</th><th>Estado</th><th>Acciones</th></tr></thead>
+            <tbody><tr th:each="trainer : ${trainers}">
+                <td th:text="${trainer.id}"></td><td><strong th:text="${trainer.nombre + ' ' + (trainer.apellido != null ? trainer.apellido : '')}"></strong></td><td th:text="${trainer.especialidad}"></td><td th:text="${trainer.email}"></td><td th:text="${trainer.telefono}"></td><td><span class="badge" th:classappend="${trainer.estado == 'Activo'} ? ' badge-success' : ' badge-muted'" th:text="${trainer.estado}"></span></td>
+                <td class="actions-row"><a class="btn btn-sm" th:href="@{/trainers/edit/{id}(id=${trainer.id})}">Editar</a><a class="btn btn-sm btn-danger" th:href="@{/trainers/delete/{id}(id=${trainer.id})}" onclick="return confirm('¿Eliminar este entrenador?')">Eliminar</a></td>
+            </tr><tr th:if="${#lists.isEmpty(trainers)}"><td colspan="7">No hay entrenadores registrados.</td></tr></tbody>
+        </table></div></section>
+    </main>
+</div>
+</body>
+</html>

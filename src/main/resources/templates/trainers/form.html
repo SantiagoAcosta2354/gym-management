@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de entrenador - Gym Management</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/layout :: sidebar}"></div>
+    <main class="main">
+        <div class="page-header">
+            <div>
+                <div class="eyebrow">Sistema</div>
+                <h1>Entrenador</h1>
+                <p class="subtitle">Crea o actualiza los datos de un entrenador.</p>
+            </div>
+            <div class="actions-row">
+                <a class="btn btn-secondary" th:href="@{/trainers}">Volver</a>
+            </div>
+        </div>
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+        <section class="card"><form th:action="@{/trainers/save}" th:object="${trainer}" method="post" class="form-grid">
+            <input type="hidden" th:field="*{id}"><div class="field"><label>Nombre</label><input type="text" th:field="*{nombre}" required></div><div class="field"><label>Apellido</label><input type="text" th:field="*{apellido}"></div>
+            <div class="field"><label>Especialidad</label><input type="text" th:field="*{especialidad}"></div><div class="field"><label>Email</label><input type="email" th:field="*{email}"></div>
+            <div class="field"><label>Teléfono</label><input type="text" th:field="*{telefono}"></div><div class="field"><label>Estado</label><select th:field="*{estado}"><option value="Activo">Activo</option><option value="Inactivo">Inactivo</option></select></div>
+            <div class="form-actions"><button class="btn" type="submit">Guardar</button><a class="btn btn-secondary" th:href="@{/trainers}">Cancelar</a></div>
+        </form></section>
+    </main>
+</div>
+</body>
+</html>

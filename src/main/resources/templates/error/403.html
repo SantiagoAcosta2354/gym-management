@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso denegado - Gym Management</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/layout :: sidebar}"></div>
+    <main class="main">
+        <div class="page-header">
+            <div>
+                <div class="eyebrow">Seguridad</div>
+                <h1>Acceso denegado</h1>
+                <p class="subtitle">Tu rol actual no tiene permiso para ingresar a esta sección.</p>
+            </div>
+            <div class="actions-row">
+                <a class="btn" th:href="@{/}">Volver al dashboard</a>
+            </div>
+        </div>
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+        <section class="card">
+            <h2>No tienes autorización para esta acción</h2>
+            <p class="subtitle">El sistema protege las rutas según el perfil: Administrador, Encargado o Entrenador.</p>
+            <div class="actions-row" style="margin-top:18px">
+                <a class="btn" th:href="@{/}">Ir al dashboard</a>
+            </div>
+        </section>
+    </main>
+</div>
+</body>
+</html>

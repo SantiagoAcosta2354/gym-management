@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagos - Gym Management</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/layout :: sidebar}"></div>
+    <main class="main">
+        <div class="page-header">
+            <div>
+                <div class="eyebrow">Administración</div>
+                <h1>Pagos</h1>
+                <p class="subtitle">Registro de pagos realizados por miembros.</p>
+            </div>
+            <div class="actions-row">
+                <a class="btn" th:href="@{/payments/new}">+ Nuevo pago</a>
+            </div>
+        </div>
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+        <section class="card"><div class="table-wrap"><table>
+            <thead><tr><th>ID</th><th>Miembro</th><th>Membresía</th><th>Monto</th><th>Fecha</th><th>Método</th><th>Estado</th><th>Referencia</th><th>Acciones</th></tr></thead>
+            <tbody><tr th:each="payment : ${payments}">
+                <td th:text="${payment.id}"></td><td th:text="${payment.member.nombre + ' ' + payment.member.apellido}"></td><td th:text="${payment.membership != null ? payment.membership.plan.nombre : 'Sin membresía'}"></td><td><strong th:text="${payment.monto}"></strong></td><td th:text="${payment.fechaPago}"></td><td th:text="${payment.metodoPago}"></td><td><span class="badge" th:classappend="${payment.estado == 'Pagado'} ? ' badge-success' : ' badge-warning'" th:text="${payment.estado}"></span></td><td th:text="${payment.referencia}"></td>
+                <td class="actions-row"><a class="btn btn-sm" th:href="@{/payments/edit/{id}(id=${payment.id})}">Editar</a><a class="btn btn-sm btn-danger" th:href="@{/payments/delete/{id}(id=${payment.id})}" onclick="return confirm('¿Eliminar este pago?')">Eliminar</a></td>
+            </tr><tr th:if="${#lists.isEmpty(payments)}"><td colspan="9">No hay pagos registrados.</td></tr></tbody>
+        </table></div></section>
+    </main>
+</div>
+</body>
+</html>

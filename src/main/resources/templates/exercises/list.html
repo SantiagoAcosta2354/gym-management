@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicios - Gym Management</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/layout :: sidebar}"></div>
+    <main class="main">
+        <div class="page-header">
+            <div>
+                <div class="eyebrow">Entrenamiento</div>
+                <h1>Ejercicios</h1>
+                <p class="subtitle">Catálogo base de ejercicios para construir rutinas.</p>
+            </div>
+            <div class="actions-row">
+                <a class="btn" th:href="@{/exercises/new}">+ Nuevo ejercicio</a>
+            </div>
+        </div>
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+        <section class="card"><div class="table-wrap"><table>
+            <thead><tr><th>ID</th><th>Nombre</th><th>Grupo muscular</th><th>Descripción</th><th>Acciones</th></tr></thead>
+            <tbody><tr th:each="exercise : ${exercises}">
+                <td th:text="${exercise.id}"></td><td><strong th:text="${exercise.nombre}"></strong></td><td><span class="badge" th:text="${exercise.grupoMuscular}"></span></td><td th:text="${exercise.descripcion}"></td><td class="actions-row"><a class="btn btn-sm" th:href="@{/exercises/edit/{id}(id=${exercise.id})}">Editar</a><a class="btn btn-sm btn-danger" th:href="@{/exercises/delete/{id}(id=${exercise.id})}" onclick="return confirm('¿Eliminar este ejercicio?')">Eliminar</a></td>
+            </tr><tr th:if="${#lists.isEmpty(exercises)}"><td colspan="5">No hay ejercicios registrados.</td></tr></tbody>
+        </table></div></section>
+    </main>
+</div>
+</body>
+</html>

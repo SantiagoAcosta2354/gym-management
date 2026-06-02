@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de miembro - Gym Management</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/layout :: sidebar}"></div>
+    <main class="main">
+        <div class="page-header">
+            <div>
+                <div class="eyebrow">Administración</div>
+                <h1>Miembro</h1>
+                <p class="subtitle">Crea o actualiza la información de un cliente.</p>
+            </div>
+            <div class="actions-row">
+                <a class="btn btn-secondary" th:href="@{/members}">Volver</a>
+            </div>
+        </div>
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+        <section class="card">
+            <form th:action="@{/members/save}" th:object="${member}" method="post" class="form-grid">
+                <input type="hidden" th:field="*{id}">
+                <div class="field"><label>Nombre</label><input type="text" th:field="*{nombre}" required></div>
+                <div class="field"><label>Apellido</label><input type="text" th:field="*{apellido}"></div>
+                <div class="field"><label>Documento</label><input type="text" th:field="*{documento}"></div>
+                <div class="field"><label>Email</label><input type="email" th:field="*{email}"></div>
+                <div class="field"><label>Teléfono</label><input type="text" th:field="*{telefono}"></div>
+                <div class="field"><label>Dirección</label><input type="text" th:field="*{direccion}"></div>
+                <div class="field"><label>Género</label><select th:field="*{genero}"><option value="">Seleccione</option><option value="Masculino">Masculino</option><option value="Femenino">Femenino</option><option value="Otro">Otro</option></select></div>
+                <div class="field"><label>Fecha nacimiento</label><input type="date" th:field="*{fechaNacimiento}"></div>
+                <div class="field"><label>Fecha registro</label><input type="date" th:field="*{fechaRegistro}"></div>
+                <div class="field"><label>Estado</label><select th:field="*{estado}"><option value="Activo">Activo</option><option value="Inactivo">Inactivo</option></select></div>
+                <div class="form-actions"><button class="btn" type="submit">Guardar</button><a class="btn btn-secondary" th:href="@{/members}">Cancelar</a></div>
+            </form>
+        </section>
+    </main>
+</div>
+</body>
+</html>

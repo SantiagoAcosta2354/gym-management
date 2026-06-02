@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuarios - Gym Management</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/layout :: sidebar}"></div>
+    <main class="main">
+        <div class="page-header">
+            <div>
+                <div class="eyebrow">Seguridad</div>
+                <h1>Usuarios y roles</h1>
+                <p class="subtitle">Administración de usuarios del sistema y permisos por perfil.</p>
+            </div>
+            <div class="actions-row">
+                <a class="btn" th:href="@{/users/new}">+ Nuevo usuario</a>
+            </div>
+        </div>
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+        <section class="card"><div class="table-wrap"><table>
+            <thead><tr><th>ID</th><th>Usuario</th><th>Rol</th><th>Estado</th><th>Acciones</th></tr></thead>
+            <tbody><tr th:each="user : ${users}">
+                <td th:text="${user.id}"></td><td><strong th:text="${user.username}"></strong></td><td><span class="badge" th:text="${user.rol}"></span></td><td><span class="badge" th:classappend="${user.estado == 'Activo'} ? ' badge-success' : ' badge-muted'" th:text="${user.estado}"></span></td><td class="actions-row"><a class="btn btn-sm" th:href="@{/users/edit/{id}(id=${user.id})}">Editar</a><a class="btn btn-sm btn-danger" th:href="@{/users/delete/{id}(id=${user.id})}" onclick="return confirm('¿Eliminar este usuario?')">Eliminar</a></td>
+            </tr><tr th:if="${#lists.isEmpty(users)}"><td colspan="5">No hay usuarios registrados.</td></tr></tbody>
+        </table></div></section>
+    </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Miembros - Gym Management</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/layout :: sidebar}"></div>
+    <main class="main">
+        <div class="page-header">
+            <div>
+                <div class="eyebrow">Administración</div>
+                <h1>Miembros</h1>
+                <p class="subtitle">Registro y consulta de clientes del gimnasio.</p>
+            </div>
+            <div class="actions-row">
+                <a class="btn" th:href="@{/members/new}" sec:authorize="hasAnyRole('ADMIN','ENCARGADO','RECEPCION')">+ Nuevo miembro</a>
+            </div>
+        </div>
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+        <section class="card">
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>ID</th><th>Nombre</th><th>Documento</th><th>Email</th><th>Teléfono</th><th>Registro</th><th>Estado</th><th>Acciones</th></tr></thead>
+                    <tbody>
+                    <tr th:each="member : ${members}">
+                        <td th:text="${member.id}">1</td>
+                        <td><strong th:text="${member.nombre + ' ' + (member.apellido != null ? member.apellido : '')}">Nombre</strong><div class="help-text" th:text="${member.genero}">Género</div></td>
+                        <td th:text="${member.documento}">1001</td>
+                        <td th:text="${member.email}">email</td>
+                        <td th:text="${member.telefono}">tel</td>
+                        <td th:text="${member.fechaRegistro}">fecha</td>
+                        <td><span class="badge" th:classappend="${member.estado == 'Activo'} ? ' badge-success' : ' badge-muted'" th:text="${member.estado}">Activo</span></td>
+                        <td class="actions-row">
+                            <a class="btn btn-sm" th:href="@{/members/edit/{id}(id=${member.id})}" sec:authorize="hasAnyRole('ADMIN','ENCARGADO','RECEPCION')">Editar</a>
+                            <a class="btn btn-sm btn-danger" th:href="@{/members/delete/{id}(id=${member.id})}" sec:authorize="hasRole('ADMIN')" onclick="return confirm('¿Eliminar este miembro?')">Eliminar</a>
+                            <span class="badge badge-muted" sec:authorize="hasRole('ENTRENADOR')">Solo consulta</span>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(members)}"><td colspan="8">No hay miembros registrados.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+</body>
+</html>

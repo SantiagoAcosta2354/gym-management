@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<body>
+<aside class="sidebar" th:fragment="sidebar">
+    <div class="brand">
+        <div class="brand-icon">🏋️</div>
+        <div>
+            <div class="brand-title">Gym Management</div>
+            <div class="brand-subtitle">Sistema administrativo</div>
+        </div>
+    </div>
+
+    <div class="user-box">
+        <div class="user-label">Usuario autenticado</div>
+        <div class="user-name" sec:authentication="name">usuario</div>
+        <span class="role-pill" sec:authorize="hasRole('ADMIN')">Administrador</span>
+        <span class="role-pill" sec:authorize="hasAnyRole('ENCARGADO','RECEPCION')">Encargado</span>
+        <span class="role-pill" sec:authorize="hasRole('ENTRENADOR')">Entrenador</span>
+    </div>
+
+    <nav>
+        <div class="nav-section-title">General</div>
+        <a class="nav-link" th:href="@{/}"><span class="nav-icon">📊</span> Dashboard</a>
+        <a class="nav-link" th:href="@{/members}" sec:authorize="hasAnyRole('ADMIN','ENCARGADO','RECEPCION','ENTRENADOR')"><span class="nav-icon">👥</span> Miembros</a>
+        <a class="nav-link" th:href="@{/attendances}" sec:authorize="hasAnyRole('ADMIN','ENCARGADO','RECEPCION','ENTRENADOR')"><span class="nav-icon">🕒</span> Asistencias</a>
+
+        <div class="nav-section-title" sec:authorize="hasAnyRole('ADMIN','ENCARGADO','RECEPCION')">Administración</div>
+        <a class="nav-link" th:href="@{/plans}" sec:authorize="hasAnyRole('ADMIN','ENCARGADO','RECEPCION')"><span class="nav-icon">💳</span> Planes</a>
+        <a class="nav-link" th:href="@{/memberships}" sec:authorize="hasAnyRole('ADMIN','ENCARGADO','RECEPCION')"><span class="nav-icon">🧾</span> Membresías</a>
+        <a class="nav-link" th:href="@{/payments}" sec:authorize="hasAnyRole('ADMIN','ENCARGADO','RECEPCION')"><span class="nav-icon">💰</span> Pagos</a>
+
+        <div class="nav-section-title" sec:authorize="hasAnyRole('ADMIN','ENTRENADOR')">Entrenamiento</div>
+        <a class="nav-link" th:href="@{/exercises}" sec:authorize="hasAnyRole('ADMIN','ENTRENADOR')"><span class="nav-icon">🏃</span> Ejercicios</a>
+        <a class="nav-link" th:href="@{/routines}" sec:authorize="hasAnyRole('ADMIN','ENTRENADOR')"><span class="nav-icon">📋</span> Rutinas</a>
+        <a class="nav-link" th:href="@{/routine-exercises}" sec:authorize="hasAnyRole('ADMIN','ENTRENADOR')"><span class="nav-icon">🔁</span> Ejercicios por rutina</a>
+
+        <div class="nav-section-title" sec:authorize="hasRole('ADMIN')">Sistema</div>
+        <a class="nav-link" th:href="@{/trainers}" sec:authorize="hasRole('ADMIN')"><span class="nav-icon">🧑‍🏫</span> Entrenadores</a>
+        <a class="nav-link" th:href="@{/users}" sec:authorize="hasRole('ADMIN')"><span class="nav-icon">🔐</span> Usuarios y roles</a>
+    </nav>
+
+    <form class="logout-form" th:action="@{/logout}" method="post">
+        <button class="logout-button" type="submit">Cerrar sesión</button>
+    </form>
+</aside>
+</body>
+</html>

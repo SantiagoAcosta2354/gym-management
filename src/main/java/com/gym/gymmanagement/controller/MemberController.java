@@ -1,59 +1,54 @@
 package com.gym.gymmanagement.controller;
 
-import java.util.List;
-
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 import com.gym.gymmanagement.entity.Member;
 import com.gym.gymmanagement.repository.MemberRepository;
 
-@RestController
+@Controller
 @RequestMapping("/members")
 public class MemberController {
 
-    @Autowired
-    private MemberRepository repository;
+    private final MemberRepository repository;
 
-    // LISTAR TODOS
+    public MemberController(MemberRepository repository) {
+        this.repository = repository;
+    }
+
     @GetMapping
-    public List<Member> listar() {
-        return repository.findAll();
+    public String listar(Model model) {
+        model.addAttribute("members", repository.findAll());
+        return "members/list";
     }
 
-    // BUSCAR POR ID
-    @GetMapping("/{id}")
-    public Member buscarPorId(@PathVariable Long id) {
-        return repository.findById(id).orElse(null);
+    @GetMapping("/new")
+    public String nuevo(Model model) {
+        model.addAttribute("member", new Member());
+        return "members/form";
     }
 
-    // GUARDAR
-    @PostMapping
-    public Member guardar(@RequestBody Member member) {
-        return repository.save(member);
+    @PostMapping("/save")
+    public String guardar(@ModelAttribute Member member) {
+        repository.save(member);
+        return "redirect:/members";
     }
-    
- // ACTUALIZAR
-    @PutMapping("/{id}")
-    public Member actualizar(@PathVariable Long id, @RequestBody Member memberActualizado) {
 
-        Member member = repository.findById(id).orElse(null);
-
-        if (member == null) {
-            return null;
-        }
-
-        member.setNombre(memberActualizado.getNombre());
-
-        return repository.save(member);
+    @GetMapping("/edit/{id}")
+    public String editar(@PathVariable Long id, Model model) {
+        Member member = repository.findById(id).orElseThrow(() -> new IllegalArgumentException("Miembro no encontrado: " + id));
+        model.addAttribute("member", member);
+        return "members/form";
     }
-    
- // ELIMINAR
-    @DeleteMapping("/{id}")
+
+    @GetMapping("/delete/{id}")
     public String eliminar(@PathVariable Long id) {
-
         repository.deleteById(id);
-
-        return "Miembro eliminado correctamente";
+        return "redirect:/members";
     }
 }

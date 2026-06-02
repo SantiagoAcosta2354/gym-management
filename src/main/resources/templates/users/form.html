@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de usuario - Gym Management</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/layout :: sidebar}"></div>
+    <main class="main">
+        <div class="page-header">
+            <div>
+                <div class="eyebrow">Seguridad</div>
+                <h1>Usuario del sistema</h1>
+                <p class="subtitle">Crea usuarios con rol Administrador, Encargado o Entrenador.</p>
+            </div>
+            <div class="actions-row">
+                <a class="btn btn-secondary" th:href="@{/users}">Volver</a>
+            </div>
+        </div>
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+        <section class="card"><form th:action="@{/users/save}" th:object="${user}" method="post" class="form-grid">
+            <input type="hidden" th:field="*{id}">
+            <div class="field"><label>Usuario</label><input type="text" th:field="*{username}" required></div>
+            <div class="field"><label>Nueva contraseña</label><input type="password" name="newPassword" th:required="${user.id == null}"><div class="help-text">En edición, deja este campo vacío para conservar la contraseña actual.</div></div>
+            <div class="field"><label>Rol</label><select th:field="*{rol}" required><option value="ADMIN">Administrador</option><option value="ENCARGADO">Encargado</option><option value="ENTRENADOR">Entrenador</option></select></div>
+            <div class="field"><label>Estado</label><select th:field="*{estado}"><option value="Activo">Activo</option><option value="Inactivo">Inactivo</option></select></div>
+            <div class="form-actions"><button class="btn" type="submit">Guardar</button><a class="btn btn-secondary" th:href="@{/users}">Cancelar</a></div>
+        </form></section>
+    </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Gym Management</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/layout :: sidebar}"></div>
+    <main class="main">
+        <div class="page-header">
+            <div>
+                <div class="eyebrow">Panel principal</div>
+                <h1>Dashboard</h1>
+                <p class="subtitle">Resumen general del sistema y acceso rápido según el rol del usuario.</p>
+            </div>
+            <div class="actions-row">
+                
+            </div>
+        </div>
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+        <div class="stats-grid">
+            <div class="stat-card"><div class="stat-label">Miembros</div><div class="stat-number" th:text="${totalMembers}">0</div></div>
+            <div class="stat-card" sec:authorize="hasAnyRole('ADMIN','ENCARGADO','RECEPCION')"><div class="stat-label">Planes</div><div class="stat-number" th:text="${totalPlans}">0</div></div>
+            <div class="stat-card" sec:authorize="hasAnyRole('ADMIN','ENCARGADO','RECEPCION')"><div class="stat-label">Membresías</div><div class="stat-number" th:text="${totalMemberships}">0</div></div>
+            <div class="stat-card" sec:authorize="hasAnyRole('ADMIN','ENCARGADO','RECEPCION')"><div class="stat-label">Pagos</div><div class="stat-number" th:text="${totalPayments}">0</div></div>
+            <div class="stat-card" sec:authorize="hasRole('ADMIN')"><div class="stat-label">Entrenadores</div><div class="stat-number" th:text="${totalTrainers}">0</div></div>
+            <div class="stat-card" sec:authorize="hasAnyRole('ADMIN','ENTRENADOR')"><div class="stat-label">Rutinas</div><div class="stat-number" th:text="${totalRoutines}">0</div></div>
+            <div class="stat-card"><div class="stat-label">Asistencias</div><div class="stat-number" th:text="${totalAttendances}">0</div></div>
+            <div class="stat-card" sec:authorize="hasAnyRole('ADMIN','ENTRENADOR')"><div class="stat-label">Ejercicios</div><div class="stat-number" th:text="${totalExercises}">0</div></div>
+        </div>
+
+        <section class="card">
+            <div class="page-header" style="margin-bottom:18px">
+                <div>
+                    <h1 style="font-size:24px">Accesos rápidos</h1>
+                    <p class="subtitle">Cada perfil visualiza únicamente los módulos que le corresponden.</p>
+                </div>
+            </div>
+            <div class="info-grid">
+                <div class="info-card" sec:authorize="hasRole('ADMIN')">
+                    <h3>Administrador</h3>
+                    <p>Control total: usuarios, roles, entrenadores, planes, pagos, miembros, rutinas y asistencias.</p>
+                    <div class="actions-row" style="margin-top:14px"><a class="btn btn-light" th:href="@{/users}">Usuarios</a><a class="btn btn-light" th:href="@{/trainers}">Entrenadores</a></div>
+                </div>
+                <div class="info-card" sec:authorize="hasAnyRole('ADMIN','ENCARGADO','RECEPCION')">
+                    <h3>Área administrativa</h3>
+                    <p>Gestión diaria de miembros, membresías, pagos, planes y control de asistencia.</p>
+                    <div class="actions-row" style="margin-top:14px"><a class="btn btn-light" th:href="@{/members}">Miembros</a><a class="btn btn-light" th:href="@{/payments}">Pagos</a></div>
+                </div>
+                <div class="info-card" sec:authorize="hasAnyRole('ADMIN','ENTRENADOR')">
+                    <h3>Área deportiva</h3>
+                    <p>Catálogo de ejercicios, asignación de rutinas y configuración de ejercicios por rutina.</p>
+                    <div class="actions-row" style="margin-top:14px"><a class="btn btn-light" th:href="@{/routines}">Rutinas</a><a class="btn btn-light" th:href="@{/exercises}">Ejercicios</a></div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+</body>
+</html>

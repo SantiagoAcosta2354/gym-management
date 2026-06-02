@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de membresía - Gym Management</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/layout :: sidebar}"></div>
+    <main class="main">
+        <div class="page-header">
+            <div>
+                <div class="eyebrow">Administración</div>
+                <h1>Membresía</h1>
+                <p class="subtitle">Asigna un plan a un miembro y define su vigencia.</p>
+            </div>
+            <div class="actions-row">
+                <a class="btn btn-secondary" th:href="@{/memberships}">Volver</a>
+            </div>
+        </div>
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+        <section class="card"><form th:action="@{/memberships/save}" th:object="${membership}" method="post" class="form-grid">
+            <input type="hidden" th:field="*{id}">
+            <div class="field"><label>Miembro</label><select name="memberId" required><option value="">Seleccione</option><option th:each="m : ${members}" th:value="${m.id}" th:text="${m.nombre + ' ' + m.apellido}" th:selected="${membership.member != null and m.id == membership.member.id}"></option></select></div>
+            <div class="field"><label>Plan</label><select name="planId" required><option value="">Seleccione</option><option th:each="p : ${plans}" th:value="${p.id}" th:text="${p.nombre + ' - $' + p.precio}" th:selected="${membership.plan != null and p.id == membership.plan.id}"></option></select></div>
+            <div class="field"><label>Fecha inicio</label><input type="date" th:field="*{fechaInicio}"></div><div class="field"><label>Fecha fin</label><input type="date" th:field="*{fechaFin}"></div>
+            <div class="field"><label>Estado</label><select th:field="*{estado}"><option value="Activa">Activa</option><option value="Vencida">Vencida</option><option value="Cancelada">Cancelada</option></select></div>
+            <div class="form-actions"><button class="btn" type="submit">Guardar</button><a class="btn btn-secondary" th:href="@{/memberships}">Cancelar</a></div>
+        </form></section>
+    </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de asistencia - Gym Management</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/layout :: sidebar}"></div>
+    <main class="main">
+        <div class="page-header">
+            <div>
+                <div class="eyebrow">Control diario</div>
+                <h1>Asistencia</h1>
+                <p class="subtitle">Registra entrada, salida y observaciones.</p>
+            </div>
+            <div class="actions-row">
+                <a class="btn btn-secondary" th:href="@{/attendances}">Volver</a>
+            </div>
+        </div>
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+        <section class="card"><form th:action="@{/attendances/save}" th:object="${attendance}" method="post" class="form-grid">
+            <input type="hidden" th:field="*{id}"><div class="field full"><label>Miembro</label><select name="memberId" required><option value="">Seleccione</option><option th:each="m : ${members}" th:value="${m.id}" th:text="${m.nombre + ' ' + m.apellido}" th:selected="${attendance.member != null and m.id == attendance.member.id}"></option></select></div>
+            <div class="field"><label>Fecha</label><input type="date" th:field="*{fecha}"></div><div class="field"><label>Hora entrada</label><input type="time" th:field="*{horaEntrada}"></div><div class="field"><label>Hora salida</label><input type="time" th:field="*{horaSalida}"></div>
+            <div class="field full"><label>Observación</label><textarea th:field="*{observacion}"></textarea></div><div class="form-actions"><button class="btn" type="submit">Guardar</button><a class="btn btn-secondary" th:href="@{/attendances}">Cancelar</a></div>
+        </form></section>
+    </main>
+</div>
+</body>
+</html>

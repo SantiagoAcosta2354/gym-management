@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asistencias - Gym Management</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/layout :: sidebar}"></div>
+    <main class="main">
+        <div class="page-header">
+            <div>
+                <div class="eyebrow">Control diario</div>
+                <h1>Asistencias</h1>
+                <p class="subtitle">Registro de entrada y salida de miembros.</p>
+            </div>
+            <div class="actions-row">
+                <a class="btn" th:href="@{/attendances/new}" sec:authorize="hasAnyRole('ADMIN','ENCARGADO','RECEPCION')">+ Nueva asistencia</a>
+            </div>
+        </div>
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+        <section class="card"><div class="table-wrap"><table>
+            <thead><tr><th>ID</th><th>Miembro</th><th>Fecha</th><th>Entrada</th><th>Salida</th><th>Observación</th><th>Acciones</th></tr></thead>
+            <tbody><tr th:each="attendance : ${attendances}">
+                <td th:text="${attendance.id}"></td><td th:text="${attendance.member.nombre + ' ' + attendance.member.apellido}"></td><td th:text="${attendance.fecha}"></td><td th:text="${attendance.horaEntrada}"></td><td th:text="${attendance.horaSalida}"></td><td th:text="${attendance.observacion}"></td>
+                <td class="actions-row"><a class="btn btn-sm" th:href="@{/attendances/edit/{id}(id=${attendance.id})}" sec:authorize="hasAnyRole('ADMIN','ENCARGADO','RECEPCION')">Editar</a><a class="btn btn-sm btn-danger" th:href="@{/attendances/delete/{id}(id=${attendance.id})}" sec:authorize="hasAnyRole('ADMIN','ENCARGADO','RECEPCION')" onclick="return confirm('¿Eliminar esta asistencia?')">Eliminar</a><span class="badge badge-muted" sec:authorize="hasRole('ENTRENADOR')">Solo consulta</span></td>
+            </tr><tr th:if="${#lists.isEmpty(attendances)}"><td colspan="7">No hay asistencias registradas.</td></tr></tbody>
+        </table></div></section>
+    </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de ejercicio - Gym Management</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/layout :: sidebar}"></div>
+    <main class="main">
+        <div class="page-header">
+            <div>
+                <div class="eyebrow">Entrenamiento</div>
+                <h1>Ejercicio</h1>
+                <p class="subtitle">Crea o actualiza un ejercicio del catálogo.</p>
+            </div>
+            <div class="actions-row">
+                <a class="btn btn-secondary" th:href="@{/exercises}">Volver</a>
+            </div>
+        </div>
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+        <section class="card"><form th:action="@{/exercises/save}" th:object="${exercise}" method="post" class="form-grid">
+            <input type="hidden" th:field="*{id}"><div class="field"><label>Nombre</label><input type="text" th:field="*{nombre}" required></div><div class="field"><label>Grupo muscular</label><input type="text" th:field="*{grupoMuscular}"></div>
+            <div class="field full"><label>Descripción</label><textarea th:field="*{descripcion}"></textarea></div><div class="form-actions"><button class="btn" type="submit">Guardar</button><a class="btn btn-secondary" th:href="@{/exercises}">Cancelar</a></div>
+        </form></section>
+    </main>
+</div>
+</body>
+</html>

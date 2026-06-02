@@ -1,18 +1,34 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
 <head>
-    <title>Inicio</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio - Gym Management</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
 </head>
 <body>
+<div class="app-shell">
+    <div th:replace="~{fragments/layout :: sidebar}"></div>
+    <main class="main">
+        <div class="page-header">
+            <div>
+                <div class="eyebrow">Sistema</div>
+                <h1>Gym Management</h1>
+                <p class="subtitle">Página informativa del proyecto.</p>
+            </div>
+            <div class="actions-row">
+                
+            </div>
+        </div>
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
 
-<h1>Bienvenido al sistema del gimnasio</h1>
-
-<h1>Bienvenido al sistema del gimnasio</h1>
-
-<form th:action="@{/logout}" method="post">
-    <button type="submit">Cerrar sesión</button>
-</form>
-
-<a href="/members">Ver miembros</a>
+        <section class="card">
+            <h2>Proyecto de gestión para gimnasio</h2>
+            <p class="subtitle">Aplicación desarrollada con Spring Boot, Spring Security, Thymeleaf, JPA y MySQL.</p>
+            <div class="actions-row" style="margin-top:18px"><a class="btn" th:href="@{/}">Entrar al dashboard</a></div>
+        </section>
+    </main>
+</div>
 </body>
 </html>

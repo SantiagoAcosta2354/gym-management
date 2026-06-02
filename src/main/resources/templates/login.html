@@ -1,31 +1,50 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>Login</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Gym Management</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
 </head>
-<body>
+<body class="login-page">
+    <div class="login-card">
+        <section class="login-hero">
+            <div class="brand-icon">🏋️</div>
+            <h1>Gym Management</h1>
+            <p>Sistema web para administrar miembros, pagos, membresías, asistencia, entrenadores y rutinas con seguridad por roles.</p>
+            <div class="credentials">
+                <strong>Roles del sistema:</strong><br>
+                Administrador: acceso total.<br>
+                Encargado: operación administrativa.<br>
+                Entrenador: rutinas y ejercicios.
+            </div>
+        </section>
+        <section class="login-panel">
+            <h2>Iniciar sesión</h2>
+            <p class="subtitle">Ingresa tus credenciales para acceder al sistema.</p>
 
-<h2>Iniciar Sesión</h2>
+            <div th:if="${param.error}" class="alert alert-error">Usuario o contraseña incorrectos, o usuario inactivo.</div>
+            <div th:if="${param.logout}" class="alert alert-success">Sesión cerrada correctamente.</div>
 
-<form th:action="@{/login}" method="post">
+            <form th:action="@{/login}" method="post" class="form-grid" style="display:block">
+                <div class="field" style="margin-bottom:16px">
+                    <label>Usuario</label>
+                    <input type="text" name="username" placeholder="admin" required autofocus>
+                </div>
+                <div class="field" style="margin-bottom:18px">
+                    <label>Contraseña</label>
+                    <input type="password" name="password" placeholder="••••••••" required>
+                </div>
+                <button class="btn" type="submit" style="width:100%;height:46px">Entrar al sistema</button>
+            </form>
 
-    <div>
-        <label>Usuario:</label>
-        <input type="text" name="username">
+            <div class="credentials">
+                <strong>Usuarios de prueba:</strong><br>
+                <code>admin</code> / <code>admin123</code><br>
+                <code>encargado</code> / <code>encargado123</code><br>
+                <code>entrenador</code> / <code>entrenador123</code>
+            </div>
+        </section>
     </div>
-
-    <br>
-
-    <div>
-        <label>Contraseña:</label>
-        <input type="password" name="password">
-    </div>
-
-    <br>
-
-    <button type="submit">Ingresar</button>
-
-</form>
-
 </body>
 </html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de pago - Gym Management</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/layout :: sidebar}"></div>
+    <main class="main">
+        <div class="page-header">
+            <div>
+                <div class="eyebrow">Administración</div>
+                <h1>Pago</h1>
+                <p class="subtitle">Registra o actualiza un pago de membresía.</p>
+            </div>
+            <div class="actions-row">
+                <a class="btn btn-secondary" th:href="@{/payments}">Volver</a>
+            </div>
+        </div>
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+        <section class="card"><form th:action="@{/payments/save}" th:object="${payment}" method="post" class="form-grid">
+            <input type="hidden" th:field="*{id}">
+            <div class="field"><label>Miembro</label><select name="memberId" required><option value="">Seleccione</option><option th:each="m : ${members}" th:value="${m.id}" th:text="${m.nombre + ' ' + m.apellido}" th:selected="${payment.member != null and m.id == payment.member.id}"></option></select></div>
+            <div class="field"><label>Membresía</label><select name="membershipId"><option value="">Sin membresía</option><option th:each="ms : ${memberships}" th:value="${ms.id}" th:text="${ms.member.nombre + ' - ' + ms.plan.nombre}" th:selected="${payment.membership != null and ms.id == payment.membership.id}"></option></select></div>
+            <div class="field"><label>Monto</label><input type="number" th:field="*{monto}" step="0.01" min="0" required></div><div class="field"><label>Fecha pago</label><input type="date" th:field="*{fechaPago}"></div>
+            <div class="field"><label>Método de pago</label><select th:field="*{metodoPago}"><option value="Efectivo">Efectivo</option><option value="Tarjeta">Tarjeta</option><option value="Transferencia">Transferencia</option></select></div><div class="field"><label>Estado</label><select th:field="*{estado}"><option value="Pagado">Pagado</option><option value="Pendiente">Pendiente</option><option value="Anulado">Anulado</option></select></div>
+            <div class="field full"><label>Referencia</label><input type="text" th:field="*{referencia}"></div>
+            <div class="form-actions"><button class="btn" type="submit">Guardar</button><a class="btn btn-secondary" th:href="@{/payments}">Cancelar</a></div>
+        </form></section>
+    </main>
+</div>
+</body>
+</html>

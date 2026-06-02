@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de ejercicio por rutina - Gym Management</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/layout :: sidebar}"></div>
+    <main class="main">
+        <div class="page-header">
+            <div>
+                <div class="eyebrow">Entrenamiento</div>
+                <h1>Ejercicio por rutina</h1>
+                <p class="subtitle">Define los ejercicios incluidos en una rutina.</p>
+            </div>
+            <div class="actions-row">
+                <a class="btn btn-secondary" th:href="@{/routine-exercises}">Volver</a>
+            </div>
+        </div>
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+        <section class="card"><form th:action="@{/routine-exercises/save}" th:object="${routineExercise}" method="post" class="form-grid">
+            <input type="hidden" th:field="*{id}">
+            <div class="field"><label>Rutina</label><select name="routineId" required><option value="">Seleccione</option><option th:each="r : ${routines}" th:value="${r.id}" th:text="${r.nombre + ' - ' + r.member.nombre}" th:selected="${routineExercise.routine != null and r.id == routineExercise.routine.id}"></option></select></div>
+            <div class="field"><label>Ejercicio</label><select name="exerciseId" required><option value="">Seleccione</option><option th:each="e : ${exercises}" th:value="${e.id}" th:text="${e.nombre + ' - ' + e.grupoMuscular}" th:selected="${routineExercise.exercise != null and e.id == routineExercise.exercise.id}"></option></select></div>
+            <div class="field"><label>Series</label><input type="number" th:field="*{series}" min="0"></div><div class="field"><label>Repeticiones</label><input type="number" th:field="*{repeticiones}" min="0"></div><div class="field"><label>Descanso</label><input type="text" th:field="*{descanso}" placeholder="60 segundos"></div>
+            <div class="field full"><label>Observación</label><textarea th:field="*{observacion}"></textarea></div><div class="form-actions"><button class="btn" type="submit">Guardar</button><a class="btn btn-secondary" th:href="@{/routine-exercises}">Cancelar</a></div>
+        </form></section>
+    </main>
+</div>
+</body>
+</html>

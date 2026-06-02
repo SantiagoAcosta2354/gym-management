@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Membresías - Gym Management</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/layout :: sidebar}"></div>
+    <main class="main">
+        <div class="page-header">
+            <div>
+                <div class="eyebrow">Administración</div>
+                <h1>Membresías</h1>
+                <p class="subtitle">Asignación de planes a miembros con fechas de vigencia.</p>
+            </div>
+            <div class="actions-row">
+                <a class="btn" th:href="@{/memberships/new}">+ Nueva membresía</a>
+            </div>
+        </div>
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+        <section class="card"><div class="table-wrap"><table>
+            <thead><tr><th>ID</th><th>Miembro</th><th>Plan</th><th>Inicio</th><th>Fin</th><th>Estado</th><th>Acciones</th></tr></thead>
+            <tbody><tr th:each="membership : ${memberships}">
+                <td th:text="${membership.id}"></td><td th:text="${membership.member.nombre + ' ' + membership.member.apellido}"></td><td th:text="${membership.plan.nombre}"></td><td th:text="${membership.fechaInicio}"></td><td th:text="${membership.fechaFin}"></td><td><span class="badge" th:classappend="${membership.estado == 'Activa'} ? ' badge-success' : (${membership.estado == 'Vencida'} ? ' badge-danger' : ' badge-muted')" th:text="${membership.estado}"></span></td>
+                <td class="actions-row"><a class="btn btn-sm" th:href="@{/memberships/edit/{id}(id=${membership.id})}">Editar</a><a class="btn btn-sm btn-danger" th:href="@{/memberships/delete/{id}(id=${membership.id})}" onclick="return confirm('¿Eliminar esta membresía?')">Eliminar</a></td>
+            </tr><tr th:if="${#lists.isEmpty(memberships)}"><td colspan="7">No hay membresías registradas.</td></tr></tbody>
+        </table></div></section>
+    </main>
+</div>
+</body>
+</html>

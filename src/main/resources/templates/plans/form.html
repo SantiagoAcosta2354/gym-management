@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de plan - Gym Management</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/layout :: sidebar}"></div>
+    <main class="main">
+        <div class="page-header">
+            <div>
+                <div class="eyebrow">Administración</div>
+                <h1>Plan de membresía</h1>
+                <p class="subtitle">Crea o actualiza un plan comercial.</p>
+            </div>
+            <div class="actions-row">
+                <a class="btn btn-secondary" th:href="@{/plans}">Volver</a>
+            </div>
+        </div>
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+        <section class="card"><form th:action="@{/plans/save}" th:object="${plan}" method="post" class="form-grid">
+            <input type="hidden" th:field="*{id}"><div class="field"><label>Nombre</label><input type="text" th:field="*{nombre}" required></div><div class="field"><label>Duración en días</label><input type="number" th:field="*{duracionDias}" min="1"></div>
+            <div class="field"><label>Precio</label><input type="number" th:field="*{precio}" step="0.01" min="0" required></div><div class="field"><label>Estado</label><select th:field="*{estado}"><option value="Activo">Activo</option><option value="Inactivo">Inactivo</option></select></div>
+            <div class="field full"><label>Descripción</label><textarea th:field="*{descripcion}"></textarea></div>
+            <div class="form-actions"><button class="btn" type="submit">Guardar</button><a class="btn btn-secondary" th:href="@{/plans}">Cancelar</a></div>
+        </form></section>
+    </main>
+</div>
+</body>
+</html>

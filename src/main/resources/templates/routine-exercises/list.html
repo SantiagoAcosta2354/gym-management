@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicios por rutina - Gym Management</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/layout :: sidebar}"></div>
+    <main class="main">
+        <div class="page-header">
+            <div>
+                <div class="eyebrow">Entrenamiento</div>
+                <h1>Ejercicios por rutina</h1>
+                <p class="subtitle">Detalle de ejercicios, series, repeticiones y descanso.</p>
+            </div>
+            <div class="actions-row">
+                <a class="btn" th:href="@{/routine-exercises/new}">+ Agregar ejercicio</a>
+            </div>
+        </div>
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+        <section class="card"><div class="table-wrap"><table>
+            <thead><tr><th>ID</th><th>Rutina</th><th>Ejercicio</th><th>Series</th><th>Repeticiones</th><th>Descanso</th><th>Observación</th><th>Acciones</th></tr></thead>
+            <tbody><tr th:each="re : ${routineExercises}">
+                <td th:text="${re.id}"></td><td th:text="${re.routine.nombre}"></td><td><strong th:text="${re.exercise.nombre}"></strong><div class="help-text" th:text="${re.exercise.grupoMuscular}"></div></td><td th:text="${re.series}"></td><td th:text="${re.repeticiones}"></td><td th:text="${re.descanso}"></td><td th:text="${re.observacion}"></td><td class="actions-row"><a class="btn btn-sm" th:href="@{/routine-exercises/edit/{id}(id=${re.id})}">Editar</a><a class="btn btn-sm btn-danger" th:href="@{/routine-exercises/delete/{id}(id=${re.id})}" onclick="return confirm('¿Eliminar este ejercicio de la rutina?')">Eliminar</a></td>
+            </tr><tr th:if="${#lists.isEmpty(routineExercises)}"><td colspan="8">No hay ejercicios asignados a rutinas.</td></tr></tbody>
+        </table></div></section>
+    </main>
+</div>
+</body>
+</html>
